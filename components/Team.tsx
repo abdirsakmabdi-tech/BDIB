@@ -76,7 +76,7 @@ function MemberCard({ member }: { member: Member }) {
 
   if (!showPhoto) {
     return (
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)]">
+      <div className="relative flex aspect-[3/4] min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)] sm:min-h-[360px]">
         <PersonIcon />
         <div className="absolute inset-0 flex items-center justify-center bg-[#e8eef2]/95 opacity-0 transition-opacity duration-200 hover:opacity-100">
           <span className="text-[14px] font-semibold tracking-[0.08em] text-[#2a6f94] uppercase">
@@ -91,13 +91,13 @@ function MemberCard({ member }: { member: Member }) {
 
   return (
     <article className="group relative flex flex-col">
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)]">
+      <div className="relative flex aspect-[3/4] min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)] sm:min-h-[360px]">
         <Image
           src={member.src}
           alt={member.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
       <div className="mt-3">

@@ -82,7 +82,7 @@ export default function AirportsShowcase() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 px-8 pb-12 sm:gap-4 sm:px-14 sm:pb-16 lg:h-[min(78svh,760px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:px-24 lg:pb-20">
-        <div className="relative min-h-[280px] overflow-hidden bg-[#0a1628] sm:min-h-[360px] lg:min-h-0">
+        <div className="relative min-h-[240px] overflow-hidden bg-[#0a1628] lg:min-h-0">
           <video
             className="absolute inset-0 h-full w-full object-cover"
             src="/Airports/bosaso-airport.mp4"
@@ -97,7 +97,7 @@ export default function AirportsShowcase() {
             aria-hidden="true"
             className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent"
           />
-          <div className="relative z-10 flex h-full items-end justify-start px-5 pb-5 sm:px-6 sm:pb-6">
+          <div className="relative z-10 flex h-full min-h-[240px] items-end justify-start px-5 pb-5 sm:px-6 sm:pb-6 lg:min-h-0">
             <h3 className="max-w-md text-left font-sans text-[15px] leading-[1.4] font-semibold tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.7)] sm:text-[17px] lg:text-[18px]">
               <span className="sr-only">
                 Puntland has three international airports, Garowe, Bosaso and
@@ -134,13 +134,18 @@ export default function AirportsShowcase() {
           </div>
         </div>
 
-        <div className="grid min-h-[280px] grid-rows-2 gap-3 sm:gap-4">
+        <div
+          className="grid gap-3 sm:gap-4"
+          style={{
+            gridTemplateRows: `repeat(${INFRA_VIDEOS.length}, minmax(0, 1fr))`,
+          }}
+        >
         {INFRA_VIDEOS.map((video) => (
           <button
             key={video.id}
             type="button"
             onClick={() => setPlayingId(video.id)}
-            className="group relative overflow-hidden bg-[#0a1628] text-left"
+            className="group relative min-h-[240px] overflow-hidden bg-[#0a1628] text-left lg:min-h-0"
             aria-label={`Open player for ${video.title}`}
           >
             <video
