@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SplitPageLayout from "@/components/SplitPageLayout";
 import { boardMembers, executiveMembers, type Member } from "@/lib/team";
@@ -77,12 +78,10 @@ export default function TeamPage() {
 }
 
 function MemberCard({ member }: { member: Member }) {
-  return (
-    <Link
-      href={`/team/${member.slug}`}
-      className="group relative flex flex-col"
-      aria-label={`${member.name}, ${member.role}`}
-    >
+  const showPhoto = Boolean(member.photoReady && member.src);
+
+  if (!showPhoto) {
+    return (
       <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#5a6b52]">
         <svg
           viewBox="0 0 24 24"
@@ -98,11 +97,37 @@ function MemberCard({ member }: { member: Member }) {
             strokeLinecap="round"
           />
         </svg>
-        <div className="absolute inset-0 flex items-center justify-center bg-[#d8e5d0] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#d8e5d0] opacity-0 transition-opacity duration-200 hover:opacity-100">
           <span className="text-[14px] font-semibold tracking-[0.08em] text-[#036522] uppercase">
             Coming soon
           </span>
         </div>
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href={`/team/${member.slug}`}
+      className="group relative flex flex-col"
+      aria-label={`${member.name}, ${member.role}`}
+    >
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#5a6b52]">
+        <Image
+          src={member.src}
+          alt={member.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="mt-3">
+        <p className="font-sans text-[15px] leading-snug font-semibold tracking-tight text-pdib-title">
+          {member.name}
+        </p>
+        <p className="mt-0.5 text-[13px] leading-snug text-pdib-text">
+          {member.role} | Puntland Development &amp; Investment Bank (PDIB)
+        </p>
       </div>
     </Link>
   );

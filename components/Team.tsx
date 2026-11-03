@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { boardMembers, executiveMembers, type Member } from "@/lib/team";
 
@@ -71,21 +72,102 @@ function TeamGroup({
 }
 
 function MemberCard({ member }: { member: Member }) {
-  return (
-    <Link
-      href={`/team/${member.slug}`}
-      className="group relative flex flex-col"
-      aria-label={`${member.name}, ${member.role}`}
-    >
+  const showPhoto = Boolean(member.photoReady && member.src);
+
+  if (!showPhoto) {
+    return (
       <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)]">
         <PersonIcon />
-        <div className="absolute inset-0 flex items-center justify-center bg-[#e8eef2]/95 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#e8eef2]/95 opacity-0 transition-opacity duration-200 hover:opacity-100">
           <span className="text-[14px] font-semibold tracking-[0.08em] text-[#2a6f94] uppercase">
             Coming soon
           </span>
         </div>
       </div>
-    </Link>
+    );
+  }
+
+  const linkedin = member.linkedin?.trim();
+
+  return (
+    <article className="group relative flex flex-col">
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)]">
+        <Image
+          src={member.src}
+          alt={member.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="mt-3">
+        <p className="font-sans text-[15px] leading-snug font-semibold tracking-tight text-white">
+          {member.name}
+        </p>
+        <p className="mt-0.5 text-[13px] leading-snug text-white/80">
+          {member.role} | Puntland Development &amp; Investment Bank (PDIB)
+        </p>
+        <div className="mt-3 flex items-center gap-2.5">
+          {linkedin ? (
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on LinkedIn`}
+              className="grid size-9 place-items-center rounded-full bg-white text-black transition-opacity hover:opacity-85"
+            >
+              <LinkedInIcon />
+            </a>
+          ) : (
+            <span
+              aria-label="LinkedIn link coming soon"
+              title="LinkedIn link coming soon"
+              className="grid size-9 place-items-center rounded-full bg-white text-black"
+            >
+              <LinkedInIcon />
+            </span>
+          )}
+          <Link
+            href={`/team/${member.slug}`}
+            aria-label={`Read ${member.name} biography`}
+            className="grid size-9 place-items-center rounded-full bg-white text-black transition-opacity hover:opacity-85"
+          >
+            <ArrowIcon />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.84v1.98h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.57c0-1.57-.03-3.59-2.19-3.59-2.19 0-2.53 1.71-2.53 3.48V23h-4V8.5z" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
   );
 }
 
