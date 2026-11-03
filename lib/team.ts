@@ -70,7 +70,7 @@ export const executiveMembers: Member[] = [
     languages: "",
     degrees: [],
     photoReady: true,
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/drkhadar-abdi/",
     bio: [
       "Khadar Abdi is a distinguished banking and financial services executive with more than 26 years of international experience across Europe, the Middle East and Africa. Throughout his career, he has held senior management and leadership positions at some of the world's leading financial institutions, including Barclays Bank in London, First Abu Dhabi Bank in the United Arab Emirates, Bank of Kigali in Rwanda and Nordea Bank in Denmark.",
       "He brings extensive expertise across investment banking, private banking, corporate and institutional banking, asset management, private equity, risk management and financial crime prevention. His professional experience also encompasses anti-money laundering and counter-terrorist financing (AML/CTF), sanctions compliance, regulatory affairs, anti-bribery and corruption, and financial crime risk management.",
