@@ -17,44 +17,7 @@ export type Member = {
   photoReady?: boolean;
 };
 
-export const boardMembers: Member[] = [
-  {
-    slug: "abdikarim-mohamed",
-    name: "Abdikarim Mohamed",
-    role: "Chairperson",
-    src: "/team/team-board-1.jpg",
-    phone: "+252 90 123 4001",
-    fax: "+252 90 123 4099",
-    email: "a.mohamed@pdib.so",
-    detail: "Chairs the Board of Directors and oversees PDIB’s strategic direction.",
-    languages: "Somali, English, Arabic",
-    degrees: ["MBA, Strategic Management", "BA, Economics"],
-  },
-  {
-    slug: "fadumo-hassan",
-    name: "Fadumo Hassan",
-    role: "Vice Chairperson",
-    src: "/team/team-board-2.jpg",
-    phone: "+252 90 123 4002",
-    fax: "+252 90 123 4099",
-    email: "f.hassan@pdib.so",
-    detail: "Supports Board governance and chairs the finance and audit committee.",
-    languages: "Somali, English",
-    degrees: ["MSc, Finance", "BCom, Accounting"],
-  },
-  {
-    slug: "ahmed-yusuf",
-    name: "Ahmed Yusuf",
-    role: "Board Member",
-    src: "/team/team-board-3.jpg",
-    phone: "+252 90 123 4003",
-    fax: "+252 90 123 4099",
-    email: "a.yusuf@pdib.so",
-    detail: "Advises on private-sector growth, investment, and risk oversight.",
-    languages: "Somali, English",
-    degrees: ["MA, Development Economics", "BA, Business Administration"],
-  },
-];
+export const boardMembers: Member[] = [];
 
 export const executiveMembers: Member[] = [
   {
@@ -79,30 +42,6 @@ export const executiveMembers: Member[] = [
       "As President of PDIB, Khadar provides strategic leadership focused on strengthening the financial sector, mobilising investment, expanding access to finance and supporting private-sector development. He is committed to positioning PDIB as a leading institution for sustainable investment and economic transformation in Puntland and Somalia.",
       "Drawing on his extensive international experience and deep understanding of financial markets, institutional development and investment, he is committed to connecting global capital with local opportunities and advancing inclusive, resilient and sustainable economic development.",
     ],
-  },
-  {
-    slug: "amina-abdi",
-    name: "Amina Abdi",
-    role: "Chief Finance Officer",
-    src: "/team/team-exec-2.jpg",
-    phone: "+252 90 123 4102",
-    fax: "+252 90 123 4099",
-    email: "a.abdi@pdib.so",
-    detail: "Oversees treasury, financial reporting, and capital planning.",
-    languages: "Somali, English, Arabic",
-    degrees: ["CPA", "MSc, Accounting", "BA, Finance"],
-  },
-  {
-    slug: "hassan-warsame",
-    name: "Hassan Warsame",
-    role: "Head of Operations",
-    src: "/team/team-exec-3.jpg",
-    phone: "+252 90 123 4103",
-    fax: "+252 90 123 4099",
-    email: "h.warsame@pdib.so",
-    detail: "Manages credit operations, portfolio quality, and branch delivery.",
-    languages: "Somali, English",
-    degrees: ["MSc, Operations Management", "BA, Public Administration"],
   },
 ];
 

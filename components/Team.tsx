@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { boardMembers, executiveMembers, type Member } from "@/lib/team";
+import { executiveMembers, type Member } from "@/lib/team";
 
 export default function Team() {
   return (
@@ -14,19 +14,23 @@ export default function Team() {
         </h2>
       </div>
 
-      <TeamGroup
-        title="The Board"
-        description="A fully constituted, broad-based and independent Board of Directors that sets strategic direction and oversees Management."
-        members={boardMembers}
-        className="mt-12 sm:mt-14"
-      />
+      <div className="mt-12 sm:mt-14">
+        <h3 className="font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-white">
+          Executive management
+        </h3>
+        <p className="mt-2 max-w-2xl text-[14px] leading-snug text-white/90">
+          Day-to-day leadership delivering PDIB’s financing mandate and
+          long-term direction.
+        </p>
 
-      <TeamGroup
-        title="Executive management"
-        description="Day-to-day leadership delivering PDIB’s financing mandate and long-term direction."
-        members={executiveMembers}
-        className="mt-14 sm:mt-16"
-      />
+        <ul className="mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+          {executiveMembers.map((member) => (
+            <li key={member.slug} className="min-w-0">
+              <MemberCard member={member} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="mt-10 sm:mt-12">
         <Link
@@ -40,53 +44,7 @@ export default function Team() {
   );
 }
 
-function TeamGroup({
-  title,
-  description,
-  members,
-  className = "",
-}: {
-  title: string;
-  description: string;
-  members: Member[];
-  className?: string;
-}) {
-  return (
-    <div className={className || "mt-12 sm:mt-14"}>
-      <h3 className="font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-white">
-        {title}
-      </h3>
-      <p className="mt-2 max-w-2xl text-[14px] leading-snug text-white/90">
-        {description}
-      </p>
-
-      <ul className="mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
-        {members.map((member) => (
-          <li key={member.slug} className="min-w-0">
-            <MemberCard member={member} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function MemberCard({ member }: { member: Member }) {
-  const showPhoto = Boolean(member.photoReady && member.src);
-
-  if (!showPhoto) {
-    return (
-      <div className="relative flex aspect-[3/4] min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#e8eef2] shadow-[0_2px_12px_rgba(15,23,42,0.08)] sm:min-h-[360px]">
-        <PersonIcon />
-        <div className="absolute inset-0 flex items-center justify-center bg-[#e8eef2]/95 opacity-0 transition-opacity duration-200 hover:opacity-100">
-          <span className="text-[14px] font-semibold tracking-[0.08em] text-[#2a6f94] uppercase">
-            Coming soon
-          </span>
-        </div>
-      </div>
-    );
-  }
-
   const linkedin = member.linkedin?.trim();
 
   return (
@@ -118,15 +76,7 @@ function MemberCard({ member }: { member: Member }) {
             >
               <LinkedInIcon />
             </a>
-          ) : (
-            <span
-              aria-label="LinkedIn link coming soon"
-              title="LinkedIn link coming soon"
-              className="grid size-9 place-items-center rounded-full bg-white text-black"
-            >
-              <LinkedInIcon />
-            </span>
-          )}
+          ) : null}
           <Link
             href={`/team/${member.slug}`}
             aria-label={`Read ${member.name} biography`}
@@ -167,25 +117,6 @@ function ArrowIcon() {
     >
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
-
-function PersonIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-16 text-[#2a6f94]/55 sm:size-20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.35"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="8" r="3.4" />
-      <path
-        d="M5.2 19.2c1.7-3.2 4-4.8 6.8-4.8s5.1 1.6 6.8 4.8"
-        strokeLinecap="round"
-      />
     </svg>
   );
 }
