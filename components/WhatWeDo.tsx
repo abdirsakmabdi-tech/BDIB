@@ -128,7 +128,7 @@ function SectorPromoCard({ area }: { area: FocusArea }) {
         aria-label={`${area.label}: ${area.title}`}
         className="group flex h-full flex-col"
       >
-        <div className="relative aspect-square w-full bg-[#002345]">
+        <div className="relative aspect-square w-full overflow-hidden bg-[#002345]">
           <Image
             src={area.src}
             alt={area.alt}

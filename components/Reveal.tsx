@@ -23,6 +23,12 @@ export default function Reveal({
       return;
     }
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      requestAnimationFrame(() => setShown(true));
+      return;
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,7 +36,7 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -39,6 +45,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
+      data-reveal=""
       className={`transition duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
         shown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
       } ${className}`}

@@ -64,6 +64,54 @@ body {
   background: #ffffff;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+.intro-block {
+  transform: scaleX(1);
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.intro-block-open {
+  transform: scaleX(0);
+}
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal-ready.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main section a img,
+main article a img,
+main section button img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main section a:hover img,
+main article a:hover img,
+main section button:hover img {
+  transform: scale(1.045);
+}
+
+footer a,
+nav[aria-label="Breadcrumb"] a {
+  transition: opacity 200ms ease;
+}
+
+footer a:hover,
+nav[aria-label="Breadcrumb"] a:hover {
+  opacity: 0.7;
+}
+
 .btn-primary {
   display: inline-flex;
   width: fit-content;
@@ -355,6 +403,31 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .intro-block,
+  .intro-block-open {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-ready,
+  .reveal-ready.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  main section a:hover img,
+  main article a:hover img,
+  main section button:hover img {
+    transform: none;
+  }
+
   .partners-marquee-inner {
     animation: none;
   }

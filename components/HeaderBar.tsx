@@ -286,7 +286,11 @@ export default function HeaderBar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-white">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 bg-white transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_8px_24px_rgba(15,23,42,0.08)]" : ""
+      }`}
+    >
       <div className={headerBarClass}>
         <Link
           href="/"
