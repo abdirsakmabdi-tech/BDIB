@@ -117,11 +117,7 @@ export default function HeaderBar() {
     "h-14 origin-left transition-transform duration-300 ease-out sm:h-16 lg:h-[4.5rem] group-hover:scale-105";
 
   const mobileLogoClass =
-    "h-14 origin-left transition-transform duration-300 ease-out sm:h-16 group-hover:scale-105";
-
-  const mobileSheetTop = "top-[76px]";
-  const mobileHeaderClass =
-    "relative z-10 flex h-[76px] items-center justify-between border-b border-black/8 bg-white px-8 sm:px-14";
+    "h-9 origin-left transition-transform duration-300 ease-out sm:h-11 group-hover:scale-105";
 
   function renderDesktopItem(item: (typeof navItems)[number]) {
     const withMenu = hasSubmenu(item);
@@ -215,21 +211,19 @@ export default function HeaderBar() {
     );
   }
 
-  function renderMobileItem(item: (typeof navItems)[number]) {
+  const mobileItemClass =
+    "flex items-center gap-1.5 py-2.5 text-left text-[14px] font-medium tracking-tight text-[#14302a]";
+
+  function renderMobileRow(item: (typeof navItems)[number]) {
     const withMenu = hasSubmenu(item);
     const expanded = mobileExpanded === item.label;
-    const isButton = item.variant === "button";
 
     if (!withMenu) {
       return (
         <Link
           key={item.label}
           href={navHref(item.href)}
-          className={
-            isButton
-              ? "m-4 bg-pdib-primary px-6 py-3.5 text-center text-[15px] font-semibold tracking-tight text-white"
-              : "border-b border-black/8 px-6 py-4 text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
-          }
+          className={mobileItemClass}
           onClick={() => setMobileOpen(false)}
         >
           {item.label}
@@ -237,47 +231,49 @@ export default function HeaderBar() {
       );
     }
 
+    const links = submenuLinks(item);
+
     return (
-      <div key={item.label} className="border-b border-black/8">
-        <div className="flex items-stretch">
+      <div key={item.label}>
+        <div className="flex items-center">
           {isMenuOnly(item) ? (
             <button
               type="button"
-              className={`flex-1 px-6 py-4 text-left text-[16px] font-semibold tracking-tight ${
-                isButton ? "text-[#036522]" : "text-[#1a1a1a]"
-              }`}
+              className={mobileItemClass}
+              aria-expanded={expanded}
               onClick={() => setMobileExpanded(expanded ? null : item.label)}
             >
               {item.label}
+              <Chevron open={expanded} size={14} />
             </button>
           ) : (
-            <Link
-              href={navHref(item.href)}
-              className={`flex-1 px-6 py-4 text-[16px] font-semibold tracking-tight ${
-                isButton ? "text-[#036522]" : "text-[#1a1a1a]"
-              }`}
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </Link>
+            <>
+              <Link
+                href={navHref(item.href)}
+                className={mobileItemClass}
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </Link>
+              <button
+                type="button"
+                className="grid size-9 place-items-center text-[#14302a]"
+                aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
+                aria-expanded={expanded}
+                onClick={() => setMobileExpanded(expanded ? null : item.label)}
+              >
+                <Chevron open={expanded} size={14} />
+              </button>
+            </>
           )}
-          <button
-            type="button"
-            className="grid w-14 place-items-center text-[#1a1a1a]"
-            aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label} submenu`}
-            aria-expanded={expanded}
-            onClick={() => setMobileExpanded(expanded ? null : item.label)}
-          >
-            <Chevron open={expanded} />
-          </button>
         </div>
         {expanded ? (
-          <div className="bg-[#036522]/[0.06] pb-3">
-            {submenuLinks(item).map((link) => (
+          <div className="flex flex-col pb-2 pl-4">
+            {links.map((link) => (
               <Link
                 key={link.label}
                 href={navHref(link.href)}
-                className="block px-6 py-2.5 pl-8 text-[15px] font-normal text-[#333] transition-colors hover:text-[#036522]"
+                className="py-1.5 text-[13px] font-normal tracking-tight text-[#3d4a45] transition-colors hover:text-[#036522]"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -364,15 +360,8 @@ export default function HeaderBar() {
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {mobileOpen ? (
-        <div className="pointer-events-auto fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/45"
-            aria-label="Close menu"
-            onClick={() => setMobileOpen(false)}
-          />
-
-          <div className={mobileHeaderClass}>
+        <div className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+          <div className="flex h-[76px] items-center gap-3 px-5 sm:px-8">
             <Link
               href="/"
               className="group flex shrink-0 items-center"
@@ -381,24 +370,48 @@ export default function HeaderBar() {
             >
               <NavLogo className={mobileLogoClass} />
             </Link>
-            <button
-              type="button"
-              className="grid size-11 place-items-center"
-              style={{ color: INK }}
-              aria-label="Close menu"
-              onClick={() => setMobileOpen(false)}
-            >
-              <CloseIcon />
-            </button>
+            <div className="ml-auto flex shrink-0 items-center gap-1.5">
+              {ctaNavItems.map((item) => (
+                <Link
+                  key={item.label}
+                  href={navHref(item.href)}
+                  className="inline-flex items-center rounded-full bg-pdib-primary px-3.5 py-2 text-[13px] font-semibold tracking-tight whitespace-nowrap text-white transition-colors duration-200 hover:bg-pdib-primary-hover sm:px-4 sm:text-[14px]"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                className="grid size-10 place-items-center text-[#036522]"
+                aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
           </div>
 
           <nav
             aria-label="Mobile"
-            className={`absolute ${mobileSheetTop} right-0 bottom-0 z-10 flex w-[min(86vw,22rem)] flex-col overflow-y-auto bg-white sm:w-[min(42vw,24rem)]`}
+            className="flex flex-1 flex-col overflow-y-auto px-5 pt-4 pb-10 sm:px-8"
           >
+            {mainNavItems.map((item) => renderMobileRow(item))}
+            {ctaNavItems.flatMap((item) =>
+              submenuLinks(item).map((link) => (
+                <Link
+                  key={link.label}
+                  href={navHref(link.href)}
+                  className={mobileItemClass}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              )),
+            )}
             <button
               type="button"
-              className="border-b border-black/8 px-6 py-4 text-left text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
+              className={mobileItemClass}
               onClick={() => {
                 setMobileOpen(false);
                 setSearchOpen(true);
@@ -408,78 +421,11 @@ export default function HeaderBar() {
             </button>
             <Link
               href="/contact"
-              className="border-b border-black/8 px-6 py-4 text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
+              className={mobileItemClass}
               onClick={() => setMobileOpen(false)}
             >
               Contact us
             </Link>
-            {mainNavItems.map((item) => {
-              const withMenu = hasSubmenu(item);
-              const expanded = mobileExpanded === item.label;
-              if (!withMenu) {
-                return (
-                  <Link
-                    key={item.label}
-                    href={navHref(item.href)}
-                    className="border-b border-black/8 px-6 py-4 text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-              return (
-                <div key={item.label} className="border-b border-black/8">
-                  <div className="flex items-stretch">
-                    {isMenuOnly(item) ? (
-                      <button
-                        type="button"
-                        className="flex-1 px-6 py-4 text-left text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
-                        onClick={() =>
-                          setMobileExpanded(expanded ? null : item.label)
-                        }
-                      >
-                        {item.label}
-                      </button>
-                    ) : (
-                      <Link
-                        href={navHref(item.href)}
-                        className="flex-1 px-6 py-4 text-[16px] font-semibold tracking-tight text-[#1a1a1a]"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-                    <button
-                      type="button"
-                      className="grid w-14 place-items-center text-[#1a1a1a]"
-                      aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label} submenu`}
-                      aria-expanded={expanded}
-                      onClick={() =>
-                        setMobileExpanded(expanded ? null : item.label)
-                      }
-                    >
-                      <Chevron open={expanded} />
-                    </button>
-                  </div>
-                  {expanded ? (
-                    <div className="bg-[#036522]/[0.06] pb-3">
-                      {submenuLinks(item).map((link) => (
-                        <Link
-                          key={link.label}
-                          href={navHref(link.href)}
-                          className="block px-6 py-2.5 pl-8 text-[15px] font-normal text-[#333] transition-colors hover:text-[#036522]"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-            {ctaNavItems.map((item) => renderMobileItem(item))}
           </nav>
         </div>
       ) : null}

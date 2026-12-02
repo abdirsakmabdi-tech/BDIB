@@ -41,7 +41,7 @@ export default function Footer() {
     <footer className="mt-auto border-t border-black/8 bg-[#f7f6f3] text-[#2c2c2c]">
       <div className="grid lg:grid-cols-[minmax(220px,1.1fr)_minmax(0,2fr)_minmax(0,0.9fr)]">
         {/* Logo column */}
-        <div className="flex items-center justify-center border-b border-black/10 bg-white px-5 py-4 sm:px-6 lg:border-r lg:border-b-0 lg:px-6 lg:py-5">
+        <div className="flex items-start justify-start border-b border-black/10 bg-white px-5 pt-8 pb-4 sm:px-6 sm:pt-10 lg:border-r lg:border-b-0 lg:px-6 lg:pt-10 lg:pb-5">
           <Link
             href="/"
             className="block w-full max-w-[220px]"
@@ -52,7 +52,7 @@ export default function Footer() {
               alt="Puntland Development & Investment Bank"
               width={640}
               height={200}
-              className="h-auto w-full object-contain object-center"
+              className="h-auto w-full object-contain object-left"
             />
           </Link>
         </div>
