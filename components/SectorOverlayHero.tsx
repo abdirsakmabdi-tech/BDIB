@@ -208,7 +208,7 @@ export default function SectorOverlayHero({
       <PageBreadcrumb
         current={title}
         variant="bar"
-        className="absolute inset-x-0 top-[76px] z-30 lg:top-[84px]"
+        className="absolute inset-x-0 top-[76px] z-10 lg:top-[84px]"
       />
 
       {imageLabel ? (

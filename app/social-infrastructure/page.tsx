@@ -11,8 +11,15 @@ export const metadata: Metadata = {
 const focusAreas = [
   {
     name: "Roads Infrastructure",
+    src: "/slides/infra-airports.jpg",
+    alt: "Aerial view of a straight paved highway through arid land, with a white vehicle on the road",
+    objectClassName: "object-cover object-center",
+    body: "PDIB finances road networks that connect towns, markets, and rural communities — expanding access to services and enabling trade across Puntland.",
+  },
+  {
+    name: "Roads Infrastructure",
     src: "/slides/infra-roads.jpg",
-    alt: "An aerial view of a paved road cutting through arid scrubland",
+    alt: "Aerial views of the Ceeldaahir–Ceerigaabo and Garowe–Galkacyo roads",
     objectClassName: "object-cover object-center",
     body: "PDIB finances road networks that connect towns, markets, and rural communities — expanding access to services and enabling trade across Puntland.",
   },
@@ -48,19 +55,10 @@ const focusAreas = [
     body: "Garacad Port strengthens Puntland’s maritime trade corridor. PDIB supports port infrastructure that grows commerce and coastal enterprise.",
   },
   {
-    name: "Airports",
-    src: "/slides/infra-airports.jpg",
-    alt: "Aerial view representing airport infrastructure in Puntland",
-    objectClassName: "object-cover object-center",
-    body: "Airports connect Puntland to regional and international routes. PDIB supports aviation infrastructure that improves access, commerce, and passenger travel.",
-  },
-  {
-    name: "Airports",
-    heading: "Bosaso Airport",
+    name: "Airport",
     src: "/slides/infra-airport-bosaso.jpg",
     alt: "Aerial view of Bosaso Airport, with a blue hangar and aircraft on the apron beside the coast",
     objectClassName: "object-cover object-center",
-    body: "Bosaso Airport links Puntland’s coast to regional and international routes. PDIB supports aviation infrastructure that keeps passengers and trade moving.",
   },
 ] as const;
 
@@ -98,7 +96,7 @@ export default function SocialInfrastructurePage() {
           ...focusAreas.map((area) => ({
             title: area.name,
             heading: "heading" in area ? area.heading : undefined,
-            body: <p>{area.body}</p>,
+            body: "body" in area ? <p>{area.body}</p> : null,
             src: area.src,
             alt: area.alt,
             objectClassName: area.objectClassName,

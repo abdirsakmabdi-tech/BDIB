@@ -286,7 +286,7 @@ export default function HeaderBar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 bg-white">
+    <header className="fixed inset-x-0 top-0 z-40 bg-white">
       <div className={headerBarClass}>
         <Link
           href="/"
