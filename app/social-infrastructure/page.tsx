@@ -54,6 +54,14 @@ const focusAreas = [
     objectClassName: "object-cover object-center",
     body: "Airports connect Puntland to regional and international routes. PDIB supports aviation infrastructure that improves access, commerce, and passenger travel.",
   },
+  {
+    name: "Airports",
+    heading: "Bosaso Airport",
+    src: "/slides/infra-airport-bosaso.jpg",
+    alt: "Aerial view of Bosaso Airport, with a blue hangar and aircraft on the apron beside the coast",
+    objectClassName: "object-cover object-center",
+    body: "Bosaso Airport links Puntland’s coast to regional and international routes. PDIB supports aviation infrastructure that keeps passengers and trade moving.",
+  },
 ] as const;
 
 export default function SocialInfrastructurePage() {
