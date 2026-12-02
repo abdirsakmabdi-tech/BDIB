@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import SplitPageLayout from "@/components/SplitPageLayout";
-import PageContent, { PageBody } from "@/components/PageContent";
-import FeatureSplit, { FeatureIcon } from "@/components/FeatureSplit";
-
+import PuntlandHero from "@/components/PuntlandHero";
+import { PageBody } from "@/components/PageContent";
+import SectorImageCycle from "@/components/SectorImageCycle";
 export const metadata: Metadata = {
   title: "Our History | PDIB",
   description:
@@ -15,73 +15,81 @@ const intro =
 const serviceItems = [
   {
     title: "Loans and Financing",
-    body: "Offering various loan products tailored for businesses, agriculture, and infrastructure projects.",
-    icon: (
-      <FeatureIcon>
-        <rect x="3" y="6" width="18" height="12" rx="2" />
-        <path d="M3 10h18" />
-        <circle cx="8" cy="14" r="1" fill="currentColor" stroke="none" />
-      </FeatureIcon>
-    ),
+    body: "Loan products tailored for businesses, agriculture, and infrastructure projects.",
   },
   {
     title: "Financial Advisory",
-    body: "Providing guidance and support to entrepreneurs and businesses to enhance their financial management and operational efficiency.",
-    icon: (
-      <FeatureIcon>
-        <path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
-        <path d="M14 3v5h5" />
-        <path d="M8 13h8M8 17h5" />
-      </FeatureIcon>
-    ),
+    body: "Guidance for entrepreneurs and businesses on financial management and operational efficiency.",
   },
   {
     title: "Capacity Building",
-    body: "Investing in training and development programs for local financial institutions and businesses to strengthen the overall economic landscape.",
-    icon: (
-      <FeatureIcon>
-        <circle cx="12" cy="8" r="3.2" />
-        <path d="M5.5 19c1.5-3 4-4.5 6.5-4.5S17 16 18.5 19" />
-        <path d="M17 4.5v3M18.5 6h-3" />
-      </FeatureIcon>
-    ),
+    body: "Training and development for local financial institutions and businesses.",
   },
 ];
 
 const governanceItems = [
   {
     title: "Corporate Governance",
-    body: "Ensuring transparency and accountability in operations through a well-structured governance framework.",
-    icon: (
-      <FeatureIcon>
-        <path d="M12 3 4 7v5c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V7l-8-4Z" />
-        <path d="M9.5 12.5 11 14l3.5-3.5" />
-      </FeatureIcon>
-    ),
+    body: "Transparency and accountability through a structured governance framework.",
   },
   {
     title: "Risk Management",
-    body: "Implementing robust risk assessment and management practices to safeguard the bank's financial health and sustainability.",
-    icon: (
-      <FeatureIcon>
-        <path d="M12 3 4 7v5c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V7l-8-4Z" />
-        <path d="M12 8v5" />
-        <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none" />
-      </FeatureIcon>
-    ),
+    body: "Risk assessment and management that protect the Bank’s financial health.",
   },
   {
     title: "Capacity Building",
-    body: "Investing in training and development programs for local financial institutions and businesses to strengthen the overall economic landscape.",
-    icon: (
-      <FeatureIcon>
-        <path d="M12 3v18" />
-        <path d="M5 8h14M7 13h10M9 18h6" />
-        <circle cx="12" cy="5" r="2" />
-      </FeatureIcon>
-    ),
+    body: "Training and development that strengthen the wider economic landscape.",
   },
 ];
+
+function HistoryTopics({
+  eyebrow,
+  title,
+  intro,
+  items,
+  tone,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: { title: string; body: string }[];
+  tone: "white" | "mist";
+}) {
+  return (
+    <section
+      className={`px-8 py-14 sm:px-12 sm:py-16 lg:px-14 lg:py-20 xl:px-16 ${
+        tone === "mist" ? "bg-[#f4f7f6]" : "bg-white"
+      }`}
+    >
+      <div className="mx-auto max-w-6xl">
+        <p className="text-[12px] font-bold tracking-[0.18em] text-[#036522] uppercase">
+          {eyebrow}
+        </p>
+        <h2 className="mt-3 max-w-[18ch] font-sans text-[28px] leading-tight font-normal tracking-tight text-[#163a63] sm:text-[34px]">
+          {title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.65] text-[#5c6b7a] sm:text-[16px]">
+          {intro}
+        </p>
+        <ol className="mt-10 grid list-none gap-px border border-[#e3e7ea] bg-[#e3e7ea] p-0 md:grid-cols-3">
+          {items.map((item, index) => (
+            <li key={item.title} className="bg-white px-6 py-7 sm:px-7 sm:py-8">
+              <span className="text-[13px] font-semibold tracking-[0.14em] text-[#036522]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 text-[18px] leading-snug font-semibold tracking-tight text-[#163a63]">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#5c6b7a]">
+                {item.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
 export default function HistoryPage() {
   return (
@@ -89,53 +97,53 @@ export default function HistoryPage() {
       title="Our History"
       intro={intro}
       eyebrow="About us"
-      heroSrc="/slides/history-hero-v3.jpg"
-      heroAlt="Invest in Puntland — PDIB banner with Puntland map and priority sectors"
       heroBanner
-      heroWidth={1024}
-      heroHeight={415}
+      heroSlot={<PuntlandHero />}
     >
       <div className="divide-y divide-black/10 border-t border-black/10">
-        <PageContent className="!pt-8 !pb-8 sm:!pt-10 sm:!pb-10">
-          <PageBody>
-            <p>
-              PDIB was established to advance Puntland&apos;s development agenda
-              by mobilizing long-term capital for productive sectors. From the
-              outset, the Bank was created to bridge financing gaps that
-              conventional lenders could not fill — supporting projects that
-              create jobs, raise productivity, and strengthen the regional
-              economy.
-            </p>
-            <p>
-              Over time, the Bank has grown into a trusted partner for
-              enterprises, communities, and institutions investing in inclusive,
-              sustainable growth across Puntland. Its portfolio and partnerships
-              have expanded alongside the region&apos;s priorities — from
-              fisheries and agriculture to energy, infrastructure, and
-              enterprise development.
-            </p>
-            <p>
-              Today, PDIB continues that mandate as Puntland&apos;s leading
-              development finance institution — where investment meets
-              development.
-            </p>
-          </PageBody>
-        </PageContent>
+        <section className="bg-white px-8 py-10 sm:px-12 lg:px-14 lg:py-14 xl:px-16">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <SectorImageCycle />
+            <PageBody>
+              <p>
+                PDIB was established to advance Puntland&apos;s development agenda
+                by mobilizing long-term capital for productive sectors. From the
+                outset, the Bank was created to bridge financing gaps that
+                conventional lenders could not fill — supporting projects that
+                create jobs, raise productivity, and strengthen the regional
+                economy.
+              </p>
+              <p>
+                Over time, the Bank has grown into a trusted partner for
+                enterprises, communities, and institutions investing in inclusive,
+                sustainable growth across Puntland. Its portfolio and partnerships
+                have expanded alongside the region&apos;s priorities — from
+                fisheries and agriculture to energy, infrastructure, and
+                enterprise development.
+              </p>
+              <p>
+                Today, PDIB continues that mandate as Puntland&apos;s leading
+                development finance institution — where investment meets
+                development.
+              </p>
+            </PageBody>
+          </div>
+        </section>
 
-        <FeatureSplit
+        <HistoryTopics
           eyebrow="Services"
           title="Services Offered"
           intro="PDIB supports businesses, institutions, and communities with financing and advisory solutions that strengthen Puntland’s productive economy."
           items={serviceItems}
-          hidePanel
+          tone="white"
         />
 
-        <FeatureSplit
+        <HistoryTopics
           eyebrow="Governance"
           title="Governance and Management"
           intro="Strong oversight, risk discipline, and continuous capability building keep PDIB accountable as it delivers on its development mandate."
           items={governanceItems}
-          hidePanel
+          tone="mist"
         />
       </div>
     </SplitPageLayout>

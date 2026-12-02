@@ -5,13 +5,38 @@ type PageBreadcrumbProps = {
   className?: string;
   /** Light text for dark hero overlays */
   tone?: "light" | "dark";
+  /** Full-width bar on its own line, under the header */
+  variant?: "inline" | "bar";
 };
 
 export default function PageBreadcrumb({
   current,
   className = "",
   tone = "light",
+  variant = "inline",
 }: PageBreadcrumbProps) {
+  if (variant === "bar") {
+    return (
+      <nav
+        aria-label="Breadcrumb"
+        className={`border-y border-black/10 bg-white text-black ${className}`}
+      >
+        <div className="flex flex-wrap items-center gap-2.5 px-8 py-3 text-[14px] font-medium tracking-tight sm:px-14 sm:py-3.5 sm:text-[15px] lg:px-24">
+          <Link
+            href="/"
+            className="text-black underline-offset-2 transition-opacity hover:underline hover:opacity-70"
+          >
+            Home
+          </Link>
+          <span aria-hidden="true" className="text-black/45">
+            →
+          </span>
+          <span className="text-black">{current}</span>
+        </div>
+      </nav>
+    );
+  }
+
   const homeClass =
     tone === "light"
       ? "text-white/85 transition-colors hover:text-white"

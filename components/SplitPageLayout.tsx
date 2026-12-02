@@ -19,6 +19,8 @@ type SplitPageLayoutProps = {
    * Title, intro, and breadcrumb render in the white band below the image.
    */
   heroBanner?: boolean;
+  /** Replaces the banner image when heroBanner is set. */
+  heroSlot?: ReactNode;
   heroWidth?: number;
   heroHeight?: number;
   /** Solid green mark hero when no image (e.g. team, governance) */
@@ -38,6 +40,7 @@ export default function SplitPageLayout({
   heroObjectClassName = "object-cover object-center",
   heroOverlayClassName,
   heroBanner = false,
+  heroSlot,
   heroWidth = 1920,
   heroHeight = 640,
   heroVariant = "image",
@@ -71,23 +74,27 @@ export default function SplitPageLayout({
       <Header />
 
       <section className="min-h-[calc(100svh-76px)] pt-[76px] lg:min-h-[calc(100svh-84px)] lg:pt-[84px]">
-        {showHero && heroBanner && heroSrc ? (
+        {showHero && heroBanner && (heroSlot || heroSrc) ? (
           <>
-            <div className="relative w-full overflow-hidden bg-white">
-              <Image
-                src={heroSrc}
-                alt={heroAlt}
-                width={heroWidth}
-                height={heroHeight}
-                priority
-                quality={95}
-                sizes="100vw"
-                className="h-auto w-full"
-              />
-            </div>
+            <PageBreadcrumb current={title} variant="bar" />
+            {heroSlot ? (
+              heroSlot
+            ) : (
+              <div className="relative w-full overflow-hidden bg-white">
+                <Image
+                  src={heroSrc!}
+                  alt={heroAlt}
+                  width={heroWidth}
+                  height={heroHeight}
+                  priority
+                  quality={95}
+                  sizes="100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+            )}
             <div className="px-8 pt-8 pb-2 sm:px-14 sm:pt-10 lg:px-24">
-              <PageBreadcrumb current={title} tone="dark" />
-              <div className="mt-5 max-w-2xl text-left">
+              <div className="max-w-2xl text-left">
                 {eyebrow ? (
                   <p className="text-[12px] font-bold tracking-[0.18em] text-[#036522] uppercase sm:text-[13px]">
                     {eyebrow}
@@ -109,6 +116,8 @@ export default function SplitPageLayout({
             </div>
           </>
         ) : showHero ? (
+          <>
+          <PageBreadcrumb current={title} variant="bar" />
           <div className="relative h-[42svh] min-h-[280px] w-full overflow-hidden sm:h-[48svh] lg:h-[min(56svh,560px)]">
             {isSolid ? (
               <div className="absolute inset-0 bg-[#036522]">
@@ -145,17 +154,13 @@ export default function SplitPageLayout({
               }`}
             />
 
-            <PageBreadcrumb
-              current={title}
-              className="absolute top-8 left-8 z-20 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:top-10 sm:left-14 lg:top-12 lg:left-24"
-            />
-
             <div className="pointer-events-none absolute inset-0 z-10 flex items-end px-8 pb-10 sm:px-14 sm:pb-12 lg:px-24 lg:pb-14">
               <div className="max-w-2xl text-left [text-shadow:0_2px_16px_rgba(0,0,0,0.55)]">
                 {caption}
               </div>
             </div>
           </div>
+          </>
         ) : (
           <>
             <h1 className="sr-only">{title}</h1>

@@ -1,130 +1,72 @@
 import Image from "next/image";
 import Link from "next/link";
-import { executiveMembers, type Member } from "@/lib/team";
+import { executiveMembers } from "@/lib/team";
 
 export default function Team() {
+  const leader = executiveMembers[0];
+  if (!leader) return null;
+
+  const bio =
+    leader.bio?.[0] ??
+    leader.detail ??
+    "Leading PDIB’s mandate for sustainable investment and economic transformation.";
+  const linkedin = leader.linkedin?.trim();
+
   return (
     <section
       id="our-team"
-      className="scroll-mt-28 bg-[#f2f1eb] px-8 py-14 sm:px-14 sm:py-16 lg:px-24 lg:py-20"
+      className="scroll-mt-28 border-t border-black/10 bg-white px-8 py-14 sm:px-14 sm:py-16 lg:px-24 lg:py-20"
     >
-      <div className="max-w-3xl">
-        <h2 className="font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-[#1a2036] sm:text-[26px]">
-          Our team
-        </h2>
-      </div>
+      <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden bg-[#e7eef3]">
+          <Image
+            src={leader.src}
+            alt={leader.name}
+            fill
+            sizes="260px"
+            className="object-cover object-[center_12%]"
+          />
+        </div>
 
-      <div className="mt-10 sm:mt-12">
-        <h3 className="font-sans text-[20px] leading-[1.15] font-bold tracking-tight text-[#1a2036] sm:text-[22px]">
-          Executive management
-        </h3>
-        <p className="mt-2 max-w-2xl text-[14px] leading-snug text-[#1a2036]/75 sm:text-[15px]">
-          Day-to-day leadership delivering PDIB’s financing mandate and
-          long-term direction.
-        </p>
-
-        <ul className="mt-8 list-none p-0">
-          {executiveMembers.map((member) => (
-            <li key={member.slug} className="min-w-0">
-              <MemberSpotlightCard member={member} />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mt-10 sm:mt-12">
-        <Link
-          href="/team"
-          className="inline-flex text-[14px] font-medium text-[#1a2036] underline-offset-4 transition-opacity hover:underline"
-        >
-          View full team
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function MemberSpotlightCard({ member }: { member: Member }) {
-  const linkedin = member.linkedin?.trim();
-  const fullQuote =
-    member.bio?.[0] ??
-    member.detail ??
-    "Leading PDIB’s mandate for sustainable investment and economic transformation.";
-  const quote =
-    fullQuote.length > 280 ? `${fullQuote.slice(0, 277).trimEnd()}…` : fullQuote;
-
-  return (
-    <article className="relative overflow-hidden rounded-[1.75rem] bg-[#ebeae4]">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.55fr)] lg:items-stretch">
-        <div className="order-2 flex flex-col justify-center p-5 sm:p-6 lg:order-1 lg:p-7 xl:p-8">
-          <div className="flex h-full flex-col rounded-[1.25rem] bg-[#d8d3e8] px-5 py-6 sm:px-6 sm:py-7 lg:px-7 lg:py-8">
-            <Link
-              href={`/team/${member.slug}`}
-              className="group block"
-              aria-label={`${member.name}, ${member.role}`}
-            >
-              <h4 className="font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-[#1a2036] transition-opacity group-hover:opacity-80 sm:text-[26px]">
-                {member.name}
-              </h4>
-              <p className="mt-2 text-[14px] leading-snug text-[#1a2036]/80 sm:text-[15px]">
-                {member.role}
-              </p>
-              <p className="mt-5 text-[13px] leading-[1.55] text-[#1a2036]/85 sm:mt-6 sm:text-[14px]">
-                “{quote}”
-              </p>
-            </Link>
-
+        <div className="border border-[#e3e7ea] bg-white px-6 py-6 sm:px-8 sm:py-7">
+          <h2 className="sr-only">Our team</h2>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-8">
+            <p className="font-sans text-[20px] leading-snug font-semibold tracking-tight text-[#163a63] sm:text-[22px]">
+              {leader.name}
+            </p>
             {linkedin ? (
               <a
                 href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${member.name} on LinkedIn`}
-                className="mt-6 inline-flex w-fit items-center gap-2 text-[#1a2036] transition-opacity hover:opacity-70"
+                aria-label={`${leader.name} on LinkedIn`}
+                className="shrink-0 text-[#163a63] transition-opacity hover:opacity-70"
               >
                 <LinkedInIcon />
-                <span className="text-[13px] font-medium tracking-tight">
-                  LinkedIn
-                </span>
               </a>
             ) : null}
           </div>
-        </div>
-
-        <div className="relative order-1 min-h-[320px] sm:min-h-[380px] lg:order-2 lg:min-h-[440px]">
+          <p className="mt-1.5 text-[14px] leading-snug text-[#5c6b7a]">
+            {leader.role}, Puntland Development &amp; Investment Bank
+          </p>
+          <p className="mt-4 text-[15px] leading-[1.7] text-[#1e3348] sm:text-[16px]">
+            {bio}
+          </p>
           <Link
-            href={`/team/${member.slug}`}
-            className="absolute inset-0 block"
-            aria-label={`Read ${member.name} biography`}
+            href="/team"
+            className="mt-6 inline-flex bg-pdib-primary px-5 py-2 text-[14px] font-semibold tracking-tight text-white transition-colors duration-200 hover:bg-pdib-primary-hover"
           >
-            <Image
-              src={member.src}
-              alt={member.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover object-[center_12%] transition-transform duration-700 hover:scale-[1.02]"
-            />
+            Meet our leaders
           </Link>
-
-          <div className="pointer-events-none absolute top-5 right-5 z-10 sm:top-6 sm:right-6">
-            <span className="inline-flex rounded-full border border-[#1a2036]/85 bg-[#ebeae4]/90 px-3.5 py-1.5 text-[11px] font-medium tracking-tight text-[#1a2036] backdrop-blur-sm sm:text-[12px]">
-              President · PDIB
-            </span>
-          </div>
         </div>
       </div>
-    </article>
+    </section>
   );
 }
 
 function LinkedInIcon() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-5"
-      fill="currentColor"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true">
       <path
         fillRule="evenodd"
         clipRule="evenodd"

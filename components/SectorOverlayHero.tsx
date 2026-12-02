@@ -170,7 +170,7 @@ export default function SectorOverlayHero({
             type="button"
             aria-label="Previous slide"
             onClick={goPrev}
-            className="absolute top-1/2 left-3 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#001c2a] sm:left-5 sm:size-12 lg:left-8"
+            className="absolute top-1/2 left-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#001c2a] sm:flex sm:left-5 sm:size-12 lg:left-8"
           >
             <Chevron direction="prev" />
           </button>
@@ -178,7 +178,7 @@ export default function SectorOverlayHero({
             type="button"
             aria-label="Next slide"
             onClick={goNext}
-            className="absolute top-1/2 right-3 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#001c2a] sm:right-5 sm:size-12 lg:right-8"
+            className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#001c2a] sm:flex sm:right-5 sm:size-12 lg:right-8"
           >
             <Chevron direction="next" />
           </button>
@@ -187,11 +187,8 @@ export default function SectorOverlayHero({
 
       <PageBreadcrumb
         current={title}
-        className={`absolute top-[9rem] left-8 z-30 sm:top-[9.5rem] sm:left-14 lg:top-[10rem] lg:left-24 ${
-          isWideFrame
-            ? "text-[#1a1a1a] [&_a]:text-[#1a1a1a]/70"
-            : "[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]"
-        }`}
+        variant="bar"
+        className="absolute inset-x-0 top-[76px] z-30 lg:top-[84px]"
       />
 
       {imageLabel ? (
@@ -204,8 +201,8 @@ export default function SectorOverlayHero({
         <div
           className={`flex w-full max-w-xl flex-col text-left sm:max-w-md lg:max-w-lg ${
             isWideFrame
-              ? "translate-x-2 sm:translate-x-4 lg:translate-x-6"
-              : "translate-x-2 [text-shadow:0_2px_22px_rgba(0,0,0,0.85),0_0_2px_rgba(0,0,0,0.9)] sm:translate-x-4 lg:translate-x-6"
+              ? "sm:translate-x-4 lg:translate-x-6"
+              : "sm:translate-x-4 lg:translate-x-6 [text-shadow:0_2px_22px_rgba(0,0,0,0.85),0_0_2px_rgba(0,0,0,0.9)]"
           }`}
         >
           {eyebrow ? (

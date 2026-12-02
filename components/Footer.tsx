@@ -68,7 +68,7 @@ export default function Footer() {
 
         {/* Featured statement */}
         <div className="flex items-center justify-start bg-[#036522] px-6 py-5 sm:px-8 sm:py-5 lg:px-10 lg:py-5 xl:px-12">
-          <p className="max-w-[14ch] text-left font-sans text-[18px] leading-[1.15] font-bold tracking-tight text-white sm:text-[20px]">
+          <p className="max-w-[16ch] text-left font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-white sm:max-w-[14ch] sm:text-[20px]">
             Where Investment Meets Development
           </p>
         </div>

@@ -27,6 +27,7 @@ const focusAreas = [
     href: "/livestock",
     src: "/slides/livestock-herd.jpg",
     alt: "Camels grazing among green shrubs in a bright pastoral landscape",
+    imageClass: "object-cover object-[center_72%]",
   },
   {
     label: "Tourism",
@@ -106,10 +107,9 @@ const focusAreas = [
     title: "Diaspora Investment",
     blurb: "Channeling diaspora capital into productive investment across Puntland.",
     href: "/diaspora",
-    src: "/slides/diaspora-card.jpg",
-    alt: "Puntland Diaspora Investments wordmark",
-    imageClass: "object-contain object-center",
-    imageWrapClass: "aspect-[16/10] bg-[#dddddd]",
+    src: "/slides/diaspora-flag.jpg",
+    alt: "Three women holding the Puntland flag at a diaspora gathering",
+    imageClass: "object-cover object-[center_18%]",
   },
 ] as const;
 
@@ -120,31 +120,15 @@ function SectorPromoCard({ area }: { area: FocusArea }) {
     "imageClass" in area && typeof area.imageClass === "string"
       ? area.imageClass
       : "object-cover";
-  const imageWrapClass =
-    "imageWrapClass" in area && typeof area.imageWrapClass === "string"
-      ? area.imageWrapClass
-      : "aspect-[16/10] bg-[#F3F3F5]";
 
   return (
     <article className="h-full">
       <Link
         href={area.href}
         aria-label={`${area.label}: ${area.title}`}
-        className="flex h-full min-h-[360px] flex-col overflow-hidden rounded-[1rem] bg-[#F3F3F5] sm:min-h-[390px] sm:rounded-[1.15rem]"
+        className="group flex h-full flex-col"
       >
-        <div className="flex min-h-0 flex-1 flex-col px-7 pt-8 pb-5 sm:px-8 sm:pt-9 sm:pb-6">
-          <h3 className="min-h-[2.3em] max-w-[16ch] font-sans text-[22px] leading-[1.15] font-bold tracking-tight text-[#1a1a1a]">
-            {area.title}
-          </h3>
-          <p className="mt-3 max-w-[28ch] flex-1 text-[14px] leading-snug text-[#6e6e73]">
-            {area.blurb}
-          </p>
-          <span className="mt-5 inline-flex min-h-[40px] items-center self-start rounded-full bg-[#036522] px-5 py-2.5 text-[13px] font-semibold tracking-tight text-white sm:text-[14px]">
-            Read more
-          </span>
-        </div>
-
-        <div className={`relative w-full shrink-0 overflow-hidden ${imageWrapClass}`}>
+        <div className="relative aspect-square w-full bg-[#002345]">
           <Image
             src={area.src}
             alt={area.alt}
@@ -152,6 +136,17 @@ function SectorPromoCard({ area }: { area: FocusArea }) {
             sizes="(max-width: 640px) 100vw, 33vw"
             className={imageClass}
           />
+          <h3 className="absolute inset-x-0 bottom-0 z-[2] bg-[#163a63]/80 px-5 py-3 text-[16px] leading-snug font-semibold text-white sm:px-8 sm:text-[18px]">
+            {area.title}
+          </h3>
+        </div>
+        <div className="flex flex-1 flex-col gap-3 px-5 pt-5 pb-7 sm:px-8 sm:pt-6 sm:pb-8">
+          <p className="line-clamp-2 min-h-[52px] text-[16px] leading-[26px] text-[#757575] lg:min-h-[56px] lg:text-[18px] lg:leading-7">
+            {area.blurb}
+          </p>
+          <span className="inline-flex w-fit self-start text-[16px] font-medium text-pdib-primary underline decoration-pdib-primary underline-offset-4 transition-colors duration-200 group-hover:text-pdib-primary-hover group-hover:decoration-pdib-primary-hover">
+            Learn More
+          </span>
         </div>
       </Link>
     </article>
@@ -163,17 +158,9 @@ export default function WhatWeDo() {
     <section id="what-we-do" className="bg-white">
       <div className="px-8 pt-14 pb-6 sm:px-14 sm:pt-16 sm:pb-8 lg:px-24 lg:pt-20">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <h2 className="max-w-2xl pl-7 font-sans text-[22px] leading-[1.12] font-bold tracking-tight text-[#1a1a1a] sm:pl-8">
-              Priority Sectors
-            </h2>
-            <Link
-              href="/priority-sectors"
-              className="inline-flex w-fit shrink-0 items-center self-start rounded-full bg-[#036522] px-5 py-2.5 text-[13px] font-semibold tracking-tight text-white transition-colors hover:bg-[#047a29]"
-            >
-              All sectors
-            </Link>
-          </div>
+          <h2 className="font-sans text-[28px] leading-tight font-normal tracking-tight text-[#163a63] sm:text-[34px]">
+            Priority Sectors
+          </h2>
         </Reveal>
       </div>
 
@@ -181,7 +168,7 @@ export default function WhatWeDo() {
         id="focus-areas"
         className="scroll-mt-28 px-8 pb-14 sm:px-14 sm:pb-16 lg:px-24 lg:pb-20"
       >
-        <div className="grid grid-cols-1 items-stretch gap-x-8 gap-y-14 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-20">
+        <div className="grid grid-cols-1 items-stretch gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8">
           {focusAreas.map((area) => (
             <Reveal key={area.label} className="h-full">
               <SectorPromoCard area={area} />

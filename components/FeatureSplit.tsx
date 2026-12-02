@@ -83,10 +83,7 @@ export default function FeatureSplit({
                   />
                 </div>
                 <div className="flex h-[52%] flex-col justify-between px-4 py-3.5 sm:px-5 sm:py-4">
-                  <p
-                    className="text-[16px] leading-[1.15] font-semibold tracking-tight text-[#1a1a1a] sm:text-[18px]"
-                    style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-                  >
+                  <p className="font-sans text-[16px] leading-[1.15] font-semibold tracking-tight text-[#1a1a1a] sm:text-[18px]">
                     {coverTitle}
                   </p>
                   <div className="ml-auto grid size-8 place-items-center rounded-full bg-[#036522]/12">
@@ -103,10 +100,7 @@ export default function FeatureSplit({
           <div className="absolute top-[26%] right-[-2%] z-[2] w-[62%] max-w-[340px] rotate-[22deg] sm:right-[2%] sm:w-[56%] sm:max-w-[360px] lg:right-0 lg:top-[24%] lg:w-[60%]">
             <div className="overflow-hidden rounded-[12px] bg-white p-[7px] shadow-[0_32px_65px_rgba(0,0,0,0.34)]">
               <div className="aspect-[3/4] rounded-[7px] bg-white px-5 py-6 sm:px-6 sm:py-7">
-                <p
-                  className="text-[15px] leading-none font-semibold tracking-tight text-[#1a1a1a] sm:text-[17px]"
-                  style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-                >
+                <p className="font-sans text-[15px] leading-none font-semibold tracking-tight text-[#1a1a1a] sm:text-[17px]">
                   Table of Contents
                 </p>
                 <ol className="mt-5 space-y-3 sm:mt-6 sm:space-y-3.5">
