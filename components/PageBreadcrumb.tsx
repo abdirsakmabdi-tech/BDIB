@@ -21,7 +21,7 @@ export default function PageBreadcrumb({
         aria-label="Breadcrumb"
         className={`border-y border-black/10 bg-white text-black ${className}`}
       >
-        <div className="flex flex-wrap items-center gap-2.5 px-8 py-3 text-[14px] font-medium tracking-tight sm:px-14 sm:py-3.5 sm:text-[15px] lg:px-24">
+        <div className="flex flex-wrap items-center gap-1.5 px-5 py-2 text-[8px] font-medium tracking-tight sm:gap-2.5 sm:px-14 sm:py-3.5 sm:text-[15px] lg:px-24">
           <Link
             href="/"
             className="text-black underline-offset-2 transition-opacity hover:underline hover:opacity-70"
@@ -47,7 +47,7 @@ export default function PageBreadcrumb({
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`pointer-events-auto relative z-20 flex flex-wrap items-center gap-2.5 text-[14px] font-medium tracking-tight sm:text-[15px] ${className}`}
+      className={`pointer-events-auto relative z-20 flex flex-wrap items-center gap-1.5 text-[8px] font-medium tracking-tight sm:gap-2.5 sm:text-[15px] ${className}`}
     >
       <Link
         href="/"

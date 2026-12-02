@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 
 const scenes = [
   {
@@ -141,13 +141,31 @@ export default function HeroSpotlight() {
     setCurrent((index) => (index + 1) % total);
   }
 
+  const swipeStart = useRef({ x: 0, y: 0 });
+
+  function onTouchStart(event: TouchEvent<HTMLElement>) {
+    const touch = event.changedTouches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function onTouchEnd(event: TouchEvent<HTMLElement>) {
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.current.x;
+    const dy = touch.clientY - swipeStart.current.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  }
+
   const arrowClass =
     "absolute top-auto bottom-[13.5rem] z-20 flex size-11 items-center justify-center rounded-full border border-white/50 bg-black/40 text-white shadow-[0_2px_10px_rgba(0,0,0,0.2)] backdrop-blur-md transition-colors hover:border-white hover:bg-black/55 sm:bottom-[15rem] sm:size-12 lg:bottom-[16rem]";
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0a1628]"
+      className="relative flex min-h-[100svh] touch-pan-y flex-col overflow-hidden bg-[#0a1628]"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <div className="absolute inset-0 overflow-hidden">
         {scenes.map((item, index) => {

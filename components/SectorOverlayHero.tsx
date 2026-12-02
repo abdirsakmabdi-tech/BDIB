@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import PageBreadcrumb from "@/components/PageBreadcrumb";
 
 export type SectorHeroSlide = {
@@ -73,9 +73,29 @@ export default function SectorOverlayHero({
 
   const goPrev = () => setCurrent((i) => (i - 1 + total) % total);
   const goNext = () => setCurrent((i) => (i + 1) % total);
+  const swipeStart = useRef({ x: 0, y: 0 });
+
+  const onTouchStart = (event: TouchEvent<HTMLElement>) => {
+    const touch = event.changedTouches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (!hasSlider) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.current.x;
+    const dy = touch.clientY - swipeStart.current.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  };
 
   return (
-    <section className="relative h-svh min-h-svh w-full overflow-hidden bg-[#0a1628]">
+    <section
+      className="relative h-svh min-h-svh w-full touch-pan-y overflow-hidden bg-[#0a1628]"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
       {/* Background images — one layer per slide so each content swap changes the photo */}
       {slides.map((item, index) => {
         const active = index === current;
